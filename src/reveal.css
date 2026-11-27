@@ -1,0 +1,339 @@
+/* =====================================================================
+   Envelope reveal
+   ===================================================================== */
+
+.rv {
+  --hi: #2c5cc6;
+  --mid: #1f4aa8;
+  --lo: #173b8c;
+  --back-hi: #112b6b;
+  --back-lo: #1a3f90;
+  --flap-hi: #2a56b8;
+  --flap-lo: #1a3d8e;
+  --emb: 8, 26, 90;
+  --shadow: 6, 16, 52;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  container-type: size;
+  border-radius: 32px;
+  cursor: pointer;
+  isolation: isolate;
+  background:
+    radial-gradient(95% 70% at 28% 6%, #fffdf9 0%, #f7f3eb 46%, #ece6da 100%);
+  box-shadow: 0 50px 90px -40px rgba(60, 40, 10, 0.45), 0 0 0 1px rgba(60, 40, 10, 0.05);
+  -webkit-tap-highlight-color: transparent;
+}
+/* soft studio vignette, camera never moves */
+.rv::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(90, 70, 30, 0.1) 100%),
+    linear-gradient(180deg, transparent 65%, rgba(110, 90, 55, 0.07) 100%);
+}
+.rv:focus-visible {
+  outline: 3px solid #5b86ff;
+  outline-offset: 4px;
+}
+
+.rv--charcoal {
+  --hi: #4a4c52;
+  --mid: #33353a;
+  --lo: #232427;
+  --back-hi: #101113;
+  --back-lo: #232427;
+  --flap-hi: #404247;
+  --flap-lo: #28292c;
+  --emb: 0, 0, 0;
+  --shadow: 18, 14, 8;
+}
+.rv--white {
+  --hi: #faf9f5;
+  --mid: #eceae4;
+  --lo: #dcd9d1;
+  --back-hi: #bdb8ad;
+  --back-lo: #dad6cc;
+  --flap-hi: #f3f1eb;
+  --flap-lo: #dcd8ce;
+  --emb: 110, 104, 92;
+  --shadow: 40, 30, 14;
+}
+
+.rv__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.rv__layer:first-of-type {
+  z-index: 2;
+}
+.rv__layer:last-of-type {
+  z-index: 6;
+}
+
+/* ground shadows under the envelope (envelope itself never moves) */
+.rv__ground {
+  position: absolute;
+  left: 13cqw;
+  right: 13cqw;
+  top: 77cqw;
+  height: 13cqw;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 30%, rgba(70, 50, 20, 0.34), rgba(70, 50, 20, 0) 100%);
+  filter: blur(1.2cqw);
+}
+.rv__ground--tight {
+  left: 19cqw;
+  right: 19cqw;
+  top: 79.8cqw;
+  height: 2.4cqw;
+  background: rgba(40, 28, 10, 0.4);
+  filter: blur(0.8cqw);
+}
+
+/* flap */
+.rv__flapwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  perspective: 1700px;
+  perspective-origin: 50% 35%;
+  pointer-events: none;
+}
+.rv__flap {
+  position: absolute;
+  left: 19.3cqw;
+  top: 0.4cqw;
+  width: 61.4cqw;
+  height: 28.5cqw;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.rv__face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.rv__face--out {
+  transform: rotateX(180deg);
+}
+.rv__face svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.rv__face--out svg {
+  filter: drop-shadow(0 0.7cqw 0.9cqw rgba(0, 0, 0, 0.32));
+}
+.rv__flapshade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  clip-path: polygon(0 100%, 0 61%, 46% 5%, 50% 0, 54% 5%, 100% 61%, 100% 100%);
+}
+
+/* card shadow, clipped to the inside of the envelope */
+.rv__shadowclip {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  clip-path: polygon(19.3% 36%, 25% 28.9%, 74.5% 28.9%, 80.6% 36%, 80.7% 80.8%, 19.3% 80.8%);
+}
+.rv__shadow {
+  position: absolute;
+  left: 27.2cqw;
+  top: 34.4cqw;
+  width: 45.6cqw;
+  height: 29.6cqw;
+  border-radius: 3cqw;
+  background: rgb(var(--shadow));
+  will-change: transform, filter, opacity;
+}
+
+/* card */
+.rv__card {
+  position: absolute;
+  z-index: 5;
+  left: 25.4cqw;
+  top: 33cqw;
+  width: 49.6cqw;
+  will-change: transform;
+}
+.rv__card .cf {
+  aspect-ratio: 1.586;
+}
+.rv--blue .cf--blue .cf__body {
+  background:
+    radial-gradient(90% 75% at 90% 0%, rgba(160, 195, 255, 0.75), rgba(160, 195, 255, 0) 62%),
+    linear-gradient(160deg, #1f55d3 0%, #2d68e4 52%, #3a78ee 100%);
+}
+.rv__glossbox {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2.6cqw;
+  pointer-events: none;
+}
+.rv__gloss {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 34%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+  mix-blend-mode: soft-light;
+  filter: blur(1.5px);
+  will-change: transform;
+}
+.rv__gloss--wide {
+  width: 70%;
+  margin-left: -18%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0) 100%);
+  mix-blend-mode: screen;
+  filter: blur(6px);
+}
+
+/* =====================================================================
+   Carousel
+   ===================================================================== */
+
+.rvc {
+  --sw: min(86vw, 560px, calc(100svh - 200px));
+  position: relative;
+  width: 100%;
+}
+.rvc__view {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 36px 0;
+}
+.rvc__track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+}
+.rvc__cell {
+  flex: none;
+  width: var(--sw);
+}
+.rvslide {
+  width: 100%;
+  will-change: transform, opacity, filter;
+}
+.rvc__nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.rvc__arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(40, 30, 10, 0.08);
+  background: rgba(255, 255, 255, 0.82);
+  color: #111;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -14px rgba(40, 30, 10, 0.45);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.rvc__arrow:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.rvc__arrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.rvc__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.rvc__arrow:focus-visible {
+  outline: 2px solid #5b86ff;
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   Overlay
+   ===================================================================== */
+
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+}
+.ov__bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(246, 242, 234, 0.42);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  backdrop-filter: blur(20px) saturate(1.1);
+}
+.ov__bar {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+.ov__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(40, 30, 10, 0.08);
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(40, 30, 10, 0.4);
+}
+.ov__btn:focus-visible {
+  outline: 2px solid #5b86ff;
+  outline-offset: 3px;
+}
+.ov__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+}
+.ov__body .rvc__cell,
+.ov__body .rvc__nav {
+  pointer-events: auto;
+}
+
+/* standalone preview page */
+.rvpage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #efe9df;
+}
+.rvpage .rvc {
+  max-width: 1400px;
+}

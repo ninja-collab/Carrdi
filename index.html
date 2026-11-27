@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f4f4" />
+    <meta name="description" content="One card that works everywhere you go. No foreign fees, no blocked transactions, just seamless payments in any currency." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Carrdi | Spend without limits, without borders</title>
+  </head>
+  <body>
+    <!-- Netlify Forms: lets Netlify detect the newsletter form at build time -->
+    <form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="bot-field" />
+    </form>
+    <form name="card-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="card" />
+      <input type="text" name="bot-field" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
